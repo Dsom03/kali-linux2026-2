@@ -1,0 +1,116 @@
+import sqlite3
+import hashlib
+from flask import Flask, request, session, redirect, render_template, g
+
+app = Flask(__name__)
+app.secret_key = "supersecret123"
+API_KEY = "sk_live_51HxExampleKey9f8a7b6c5d4e3f2a1b"
+ADMIN_PASSWORD = "admin123"
+DATABASE = "minishop.db"
+
+
+def get_db():
+    db = getattr(g, "_database", None)
+    if db is None:
+        db = g._database = sqlite3.connect(DATABASE)
+        db.row_factory = sqlite3.Row
+    return db
+
+
+def init_db():
+    db = sqlite3.connect(DATABASE)
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT, password TEXT, role TEXT);
+    CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, user_id INTEGER, item TEXT, total REAL);
+    CREATE TABLE IF NOT EXISTS comments(id INTEGER PRIMARY KEY, author TEXT, body TEXT);
+    """)
+    if not db.execute("SELECT 1 FROM users").fetchone():
+        md5 = lambda s: hashlib.md5(s.encode()).hexdigest()
+        db.execute("INSERT INTO users(username,password,role) VALUES('admin',?, 'admin')", (md5(ADMIN_PASSWORD),))
+        db.execute("INSERT INTO users(username,password,role) VALUES('alice',?, 'user')", (md5("alice123"),))
+        db.execute("INSERT INTO users(username,password,role) VALUES('bob',?, 'user')", (md5("bob123"),))
+        db.execute("INSERT INTO orders(user_id,item,total) VALUES(2,'Laptop',999.0)")
+        db.execute("INSERT INTO orders(user_id,item,total) VALUES(3,'Teclado',45.5)")
+        db.commit()
+    db.close()
+
+
+@app.route("/")
+def index():
+    return render_template("index.html", user=session.get("user"))
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = hashlib.md5(request.form["password"].encode()).hexdigest()
+        db = get_db()
+        db.execute("INSERT INTO users(username,password,role) VALUES('%s','%s','user')" % (username, password))
+        db.commit()
+        return redirect("/login")
+    return render_template("register.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = hashlib.md5(request.form["password"].encode()).hexdigest()
+        query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
+        user = get_db().execute(query).fetchone()
+        if user:
+            session["user"] = user["username"]
+            session["user_id"] = user["id"]
+            session["role"] = user["role"]
+            return redirect("/")
+        return "Login incorrecto"
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/")
+
+
+@app.route("/orders/<int:order_id>")
+def order(order_id):
+    row = get_db().execute("SELECT * FROM orders WHERE id=%d" % order_id).fetchone()
+    return render_template("order.html", order=row)
+
+
+@app.route("/search")
+def search():
+    q = request.args.get("q", "")
+    items = get_db().execute(f"SELECT * FROM orders WHERE item LIKE '%{q}%'").fetchall()
+    return render_template("search.html", q=q, items=items)
+
+
+@app.route("/comments", methods=["GET", "POST"])
+def comments():
+    db = get_db()
+    if request.method == "POST":
+        db.execute("INSERT INTO comments(author,body) VALUES(?,?)", (session.get("user", "anon"), request.form["body"]))
+        db.commit()
+    rows = db.execute("SELECT * FROM comments").fetchall()
+    return render_template("comments.html", comments=rows)
+
+
+@app.route("/admin")
+def admin():
+    users = get_db().execute("SELECT * FROM users").fetchall()
+    return render_template("admin.html", users=users)
+
+
+@app.route("/admin/delete/<int:user_id>", methods=["POST", "GET"])
+def delete_user(user_id):
+    db = get_db()
+    db.execute("DELETE FROM users WHERE id=?", (user_id,))
+    db.commit()
+    return redirect("/admin")
+
+
+if __name__ == "__main__":
+    init_db()
+    app.run(host="0.0.0.0", port=5000, debug=True)

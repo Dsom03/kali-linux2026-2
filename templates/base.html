@@ -1,0 +1,4 @@
+<!doctype html><html><head><title>MiniShop</title></head><body>
+<nav><a href="/">Inicio</a> | <a href="/search">Buscar</a> | <a href="/comments">Comentarios</a> | <a href="/admin">Admin</a> |
+{% if session.user %}Hola {{ session.user }} | <a href="/logout">Salir</a>{% else %}<a href="/login">Login</a> | <a href="/register">Registro</a>{% endif %}</nav><hr>
+{% block c %}{% endblock %}</body></html>

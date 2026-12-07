@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block c %}<form><input name="q"><button>Buscar</button></form><p>Resultados para: {{ q|safe }}</p>{% for i in items %}<li>{{ i.item }}</li>{% endfor %}{% endblock %}

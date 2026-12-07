@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block c %}<h2>Panel admin</h2>{% for u in users %}<p>{{ u.id }} {{ u.username }} ({{ u.role }}) {{ u.password }} <a href="/admin/delete/{{ u.id }}">borrar</a></p>{% endfor %}{% endblock %}
