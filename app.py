@@ -113,7 +113,8 @@ def admin():
     return render_template("admin.html", users=users)
 
 
-@app.route("/admin/delete/<int:user_id>", methods=["POST", "GET"])
+@app.route("/admin/delete/<int:user_id>", methods=["POST"])
+@admin_required
 def delete_user(user_id):
     db = get_db()
     db.execute("DELETE FROM users WHERE id=?", (user_id,))
