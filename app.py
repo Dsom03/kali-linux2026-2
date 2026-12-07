@@ -7,8 +7,8 @@ from flask import Flask, request, session, redirect, render_template, g
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
-API_KEY = "sk_live_51HxExampleKey9f8a7b6c5d4e3f2a1b"
-ADMIN_PASSWORD = "admin123"
+API_KEY = os.environ.get("API_KEY", "")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD") or secrets.token_urlsafe(12)
 DATABASE = "minishop.db"
 
 
