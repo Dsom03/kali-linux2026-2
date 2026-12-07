@@ -1,0 +1,44 @@
+== A01: login alice, ver pedido 2 (de bob) y /admin sin login
+<h2>Pedido 2</h2><p>Teclado - $45.5 (usuario 3)</p></body></html>
+-- /admin sin sesion:
+HTTP 200
+1 admin (admin) 0192023a7bbd73250516f069df18b500
+2 alice (user) 7abdccbea8473767e91378e37850d296
+3 bob (user) 2acba7f51acfd4fd5102ad090fc612ee
+== A02: hash visto en /admin; md5(alice123)=
+7abdccbea8473767e91378e37850d296  -
+== A03: comilla simple en login
+HTTP 500
+-- <b>hi</b> en busqueda (sin escapar?):
+Resultados para: <b>hi</b></p>
+== A05: cabecera/traceback con debug
+sqlite3.OperationalError: unrecognized token: &#34;9dd4e461268c8034f5c8564e155c67a6&#34;
+sqlite3.OperationalError: unrecognized token: "9dd4e461268c8034f5c8564e155c67a6"
+Traceback
+Werkzeug Debugger
+-- cookie de sesion:
+Set-Cookie: session=.eJyrVirKz0lVslIqLU4tUtKBUFZKiTmZyalQbnxmipKVUS0AJi0Nng.axZENA.ogIhTty2c_E4Nr_Q_aLlCyq4MIM; HttpOnly; Path=/
+== A07: password de 1 caracter aceptado?
+register HTTP 302
+-- 20 logins fallidos:
+200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 
+== A09: logs de la app (ultimas lineas)
+127.0.0.1 - - [07/Dec/2026 05:29:25] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 05:29:25] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 05:29:25] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 05:29:25] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 05:29:25] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 05:29:25] "POST /login HTTP/1.1" 200 -
+== /orders/1 SIN sesion:
+Pedido 1
+usuario 2
+== XSS almacenado: comentario <b>xss-test</b> sin sesion
+POST 200
+<b>anon</b>: <b>xss-test</b>
+== borrar usuario 4 (mi usuario de prueba t1) por GET sin sesion
+GET /admin/delete/4 -> 302
+0
+== cabeceras
+Server: Werkzeug/2.2.2 Python/3.11.18
+== /console (debugger)
+HTTP 200

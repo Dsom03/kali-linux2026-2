@@ -1,0 +1,22 @@
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     API_KEY = "sk_live_51HxExampleKey9f8a7b6c5d4e3f2a1b"
+Secret:      sk_live_51HxExampleKey9f8a7b6c5d4e3f2a1b
+RuleID:      stripe-access-token
+Entropy:     4.653056
+File:        app.py
+Line:        7
+Commit:      efa05bdbbf27cae31a8310c8a29f08c4bb8d3c8c
+Author:      darlene
+Email:       darlene@kali.local
+Date:        2026-12-07T05:18:12Z
+Fingerprint: efa05bdbbf27cae31a8310c8a29f08c4bb8d3c8c:app.py:stripe-access-token:7
+
+[90m12:27AM[0m [32mINF[0m [1m1 commits scanned.[0m
+[90m12:27AM[0m [32mINF[0m [1mscanned ~6209 bytes (6.21 KB) in 179ms[0m
+[90m12:27AM[0m [33mWRN[0m [1mleaks found: 1[0m
