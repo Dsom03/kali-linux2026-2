@@ -1,5 +1,6 @@
 import sqlite3
 import hashlib
+from functools import wraps
 from flask import Flask, request, session, redirect, render_template, g
 
 app = Flask(__name__)
@@ -33,6 +34,15 @@ def init_db():
         db.execute("INSERT INTO orders(user_id,item,total) VALUES(3,'Teclado',45.5)")
         db.commit()
     db.close()
+
+
+def admin_required(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        if session.get("role") != "admin":
+            return "Forbidden", 403
+        return f(*args, **kwargs)
+    return wrapper
 
 
 @app.route("/")
@@ -97,6 +107,7 @@ def comments():
 
 
 @app.route("/admin")
+@admin_required
 def admin():
     users = get_db().execute("SELECT * FROM users").fetchall()
     return render_template("admin.html", users=users)
