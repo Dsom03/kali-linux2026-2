@@ -87,7 +87,9 @@ def logout():
 
 @app.route("/orders/<int:order_id>")
 def order(order_id):
-    row = get_db().execute("SELECT * FROM orders WHERE id=%d" % order_id).fetchone()
+    if "user_id" not in session:
+        return redirect("/login")
+    row = get_db().execute("SELECT * FROM orders WHERE id=? AND user_id=?", (order_id, session["user_id"])).fetchone()
     return render_template("order.html", order=row)
 
 
