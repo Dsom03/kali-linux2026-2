@@ -57,8 +57,7 @@ def login():
     if request.method == "POST":
         username = request.form["username"]
         password = hashlib.md5(request.form["password"].encode()).hexdigest()
-        query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
-        user = get_db().execute(query).fetchone()
+        user = get_db().execute("SELECT * FROM users WHERE username=? AND password=?", (username, password)).fetchone()
         if user:
             session["user"] = user["username"]
             session["user_id"] = user["id"]
