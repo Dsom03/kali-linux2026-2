@@ -82,7 +82,7 @@ def order(order_id):
 @app.route("/search")
 def search():
     q = request.args.get("q", "")
-    items = get_db().execute(f"SELECT * FROM orders WHERE item LIKE '%{q}%'").fetchall()
+    items = get_db().execute("SELECT * FROM orders WHERE item LIKE ?", (f"%{q}%",)).fetchall()
     return render_template("search.html", q=q, items=items)
 
 
