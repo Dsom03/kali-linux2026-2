@@ -46,7 +46,7 @@ def register():
         username = request.form["username"]
         password = hashlib.md5(request.form["password"].encode()).hexdigest()
         db = get_db()
-        db.execute("INSERT INTO users(username,password,role) VALUES('%s','%s','user')" % (username, password))
+        db.execute("INSERT INTO users(username,password,role) VALUES(?,?,'user')", (username, password))
         db.commit()
         return redirect("/login")
     return render_template("register.html")
