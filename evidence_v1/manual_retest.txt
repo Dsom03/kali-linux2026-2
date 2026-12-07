@@ -1,0 +1,27 @@
+F-01 login SQLi (' OR '1'='1 --):  Login incorrecto
+F-01 login normal alice:           HTTP 302 (302=ok)
+F-01 comilla simple:                HTTP 200 (esperado 200, no 500)
+F-02 register con payload:          HTTP 302
+F-08 search SQLi:                   0 filas inyectadas (esperado 0)
+F-03 /admin sin sesion:             HTTP 403 (esperado 403)
+F-03 /admin como alice:             HTTP 403 (esperado 403)
+F-03 /admin como admin:             HTTP 200 (esperado 200); hash visible: 0
+F-04 GET /admin/delete/3 admin:     HTTP 405 (esperado 405)
+F-04 POST delete sin sesion:        HTTP 403 (esperado 403)
+F-07 /orders/1 sin sesion:          HTTP 302 (esperado 302)
+F-07 alice ve su pedido 1:          Pedido 1
+F-07 alice pide pedido 2 (de bob):  No existe
+F-11 XSS busqueda:                  Resultados para: &lt;b&gt;hi&lt;/b&gt;</p>
+F-11 XSS almacenado:                alice</b>: &lt;b&gt;xss&lt;/b&gt;</p></body></html>
+F-06 /console (debugger):           HTTP 404 (esperado 404)
+F-06 error 500 con traceback:       0 (esperado 0)
+F-05 SECRET_KEY antigua forja cookie?: n/a-ver-informe
+== Aun abierto (no corregido): rate limit / CSRF / cabeceras
+20 logins fallidos: 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 
+Cookie: Set-Cookie: session=.eJyrVirKz... HttpOnly 
+cookie forjada con SECRET_KEY antigua -> /admin: HTTP 403 (esperado 403)
+usuarios en la BD (F-02: el payload debe quedar como texto, no como admin):
+1 admin (admin)
+2 alice (user)
+3 bob (user)
+admins en BD: 1 (esperado 1)
