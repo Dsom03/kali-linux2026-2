@@ -1,1 +1,1 @@
-{% extends "base.html" %}{% block c %}<h2>Comentarios</h2><form method="post"><input name="body"><button>Enviar</button></form>{% for c in comments %}<p><b>{{ c.author }}</b>: {{ c.body|safe }}</p>{% endfor %}{% endblock %}
+{% extends "base.html" %}{% block c %}<h2>Comentarios</h2><form method="post"><input name="body"><button>Enviar</button></form>{% for c in comments %}<p><b>{{ c.author }}</b>: {{ c.body }}</p>{% endfor %}{% endblock %}
