@@ -1,1 +1,1 @@
-{% extends "base.html" %}{% block c %}<h2>Panel admin</h2>{% for u in users %}<p>{{ u.id }} {{ u.username }} ({{ u.role }}) {{ u.password }} <form method="post" action="/admin/delete/{{ u.id }}" style="display:inline"><button>borrar</button></form></p>{% endfor %}{% endblock %}
+{% extends "base.html" %}{% block c %}<h2>Panel admin</h2>{% for u in users %}<p>{{ u.id }} {{ u.username }} ({{ u.role }}) <form method="post" action="/admin/delete/{{ u.id }}" style="display:inline"><button>borrar</button></form></p>{% endfor %}{% endblock %}

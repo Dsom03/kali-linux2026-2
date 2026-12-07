@@ -1,7 +1,7 @@
 import os
 import secrets
 import sqlite3
-import hashlib
+from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 from flask import Flask, request, session, redirect, render_template, g
 
@@ -28,10 +28,9 @@ def init_db():
     CREATE TABLE IF NOT EXISTS comments(id INTEGER PRIMARY KEY, author TEXT, body TEXT);
     """)
     if not db.execute("SELECT 1 FROM users").fetchone():
-        md5 = lambda s: hashlib.md5(s.encode()).hexdigest()
-        db.execute("INSERT INTO users(username,password,role) VALUES('admin',?, 'admin')", (md5(ADMIN_PASSWORD),))
-        db.execute("INSERT INTO users(username,password,role) VALUES('alice',?, 'user')", (md5("alice123"),))
-        db.execute("INSERT INTO users(username,password,role) VALUES('bob',?, 'user')", (md5("bob123"),))
+        db.execute("INSERT INTO users(username,password,role) VALUES('admin',?, 'admin')", (generate_password_hash(ADMIN_PASSWORD),))
+        db.execute("INSERT INTO users(username,password,role) VALUES('alice',?, 'user')", (generate_password_hash("alice123"),))
+        db.execute("INSERT INTO users(username,password,role) VALUES('bob',?, 'user')", (generate_password_hash("bob123"),))
         db.execute("INSERT INTO orders(user_id,item,total) VALUES(2,'Laptop',999.0)")
         db.execute("INSERT INTO orders(user_id,item,total) VALUES(3,'Teclado',45.5)")
         db.commit()
@@ -56,7 +55,7 @@ def index():
 def register():
     if request.method == "POST":
         username = request.form["username"]
-        password = hashlib.md5(request.form["password"].encode()).hexdigest()
+        password = generate_password_hash(request.form["password"])
         db = get_db()
         db.execute("INSERT INTO users(username,password,role) VALUES(?,?,'user')", (username, password))
         db.commit()
@@ -68,9 +67,9 @@ def register():
 def login():
     if request.method == "POST":
         username = request.form["username"]
-        password = hashlib.md5(request.form["password"].encode()).hexdigest()
-        user = get_db().execute("SELECT * FROM users WHERE username=? AND password=?", (username, password)).fetchone()
-        if user:
+        password = request.form["password"]
+        user = get_db().execute("SELECT * FROM users WHERE username=?", (username,)).fetchone()
+        if user and check_password_hash(user["password"], password):
             session["user"] = user["username"]
             session["user_id"] = user["id"]
             session["role"] = user["role"]
