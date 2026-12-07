@@ -1,0 +1,31 @@
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Rules updated
+Rules updated (v6)
+Rules updated
+Rules updated (v6)
+Firewall is active and enabled on system startup
+== ufw status verbose (DESPUES)
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+5000/tcp                   ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+5000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+== ss -tulpn (DESPUES)
+tcp   LISTEN 0      4096       127.0.0.1:33773      0.0.0.0:*   
+tcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*   
+tcp   LISTEN 0      128          0.0.0.0:5000       0.0.0.0:*   
+tcp   LISTEN 0      5            0.0.0.0:8000       0.0.0.0:*    users:(("python3",pid=32573,fd=3))
+tcp   LISTEN 0      128             [::]:22            [::]:*   
+22/tcp  ssh       ABIERTO (SSH-2.0-OpenSSH_10.4p1 Debian-5)
+5000/tcp app MiniShop ABIERTO (HTTP 200)
+8000/tcp servicio olvidado FILTRADO/sin respuesta (TimeoutError)

@@ -1,0 +1,11 @@
+== ss -tulpn (ANTES)
+tcp   LISTEN 0      4096       127.0.0.1:33773      0.0.0.0:*   
+tcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*   
+tcp   LISTEN 0      128          0.0.0.0:5000       0.0.0.0:*   
+tcp   LISTEN 0      5            0.0.0.0:8000       0.0.0.0:*    users:(("python3",pid=32573,fd=3))
+tcp   LISTEN 0      128             [::]:22            [::]:*   
+== ufw
+Status: inactive
+22/tcp  ssh       ABIERTO (SSH-2.0-OpenSSH_10.4p1 Debian-5)
+5000/tcp app MiniShop ABIERTO (HTTP 200)
+8000/tcp servicio olvidado ABIERTO (HTTP 200)
